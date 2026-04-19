@@ -44,7 +44,7 @@ export function PriorityStep({ priorities, onUpdate }: PriorityStepProps) {
           {priorities.length} / 3 selected
         </span>
         {priorities.length === 3 && (
-          <span className="text-blue-500/50">• You've reached the limit!</span>
+          <span className="text-blue-500/50">• You&apos;ve reached the limit!</span>
         )}
       </div>
     </div>

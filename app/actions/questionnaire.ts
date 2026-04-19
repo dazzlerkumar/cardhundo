@@ -3,7 +3,7 @@
 import { db } from "@/lib/db";
 import { userProfiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { QuestionnaireState } from "@/types/questionnaire";
+import { QuestionnaireState, INITIAL_QUESTIONNAIRE_STATE } from "@/types/questionnaire";
 
 /**
  * Saves or updates questionnaire progress based on the user's phone number.
@@ -54,10 +54,13 @@ export async function getInitialState(phone: string) {
 
     if (!profile) return null;
 
+    const preferences = (profile.preferences || {}) as Partial<QuestionnaireState>;
+
     return {
-      name: profile.name || "",
-      phone: profile.phone || "",
-      ...(profile.preferences as any),
+      ...INITIAL_QUESTIONNAIRE_STATE,
+      ...preferences,
+      name: profile.name || preferences.name || "",
+      phone: profile.phone || preferences.phone || "",
     } as QuestionnaireState;
   } catch (error) {
     console.error("Failed to fetch questionnaire state:", error);

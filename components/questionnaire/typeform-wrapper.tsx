@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { ProgressBar } from "./progress-bar";
 import { ChevronUp, ChevronDown, CornerDownLeft } from "lucide-react";
 
@@ -131,11 +130,11 @@ export function TypeformWrapper({
           <div className="w-px h-6 bg-white/10 my-auto" />
           <button
             onClick={handleNext}
-            disabled={!canNext || currentStep === totalSteps - 1}
+            disabled={!canNext || isSubmitting || currentStep === totalSteps - 1}
             className="p-2 hover:bg-white/10 rounded-md disabled:opacity-20 transition-colors"
             title="Next (Arrow Down / Enter)"
           >
-            <ChevronDown size={24} />
+            <ChevronDown size={24} className={isSubmitting ? "animate-pulse" : ""} />
           </button>
         </div>
 
@@ -144,11 +143,14 @@ export function TypeformWrapper({
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             onClick={handleNext}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg flex items-center gap-3 transition-all active:scale-95 group shadow-lg shadow-blue-900/20"
+            disabled={isSubmitting}
+            className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg flex items-center gap-3 transition-all active:scale-95 group shadow-lg shadow-blue-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {currentStep === totalSteps - 1 ? "Finish" : "OK"}
-            <CornerDownLeft size={16} className="opacity-50 group-hover:opacity-100" />
-            <span className="text-[10px] opacity-50 font-normal ml-2 hidden sm:inline">press ENTER</span>
+            {isSubmitting ? "Saving..." : (currentStep === totalSteps - 1 ? "Finish" : "OK")}
+            {!isSubmitting && <CornerDownLeft size={16} className="opacity-50 group-hover:opacity-100" />}
+            <span className="text-[10px] opacity-50 font-normal ml-2 hidden sm:inline">
+              {isSubmitting ? "please wait" : "press ENTER"}
+            </span>
           </motion.button>
         )}
       </div>

@@ -37,10 +37,9 @@ export const userProfiles = pgTable("user_profiles", {
     preferredBrands?: string[];
     seatingCapacity?: number[];
     priorities?: ("safety" | "mileage" | "performance" | "comfort" | "tech")[];
-    currentStep?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   }>(),
-  savedFilters: jsonb("saved_filters").$type<any[]>(),
+  savedFilters: jsonb("saved_filters").$type<unknown[]>(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

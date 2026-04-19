@@ -8,27 +8,30 @@ import { LifestyleStep } from "@/components/questionnaire/steps/lifestyle-step";
 import { PreferenceStep } from "@/components/questionnaire/steps/preference-step";
 import { PriorityStep } from "@/components/questionnaire/steps/priority-step";
 import { QuestionnaireState, INITIAL_QUESTIONNAIRE_STATE } from "@/types/questionnaire";
-import { saveProgress, getInitialState } from "@/app/actions/questionnaire";
+import { saveProgress } from "@/app/actions/questionnaire";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
 export default function QuestionnairePage() {
-  const [state, setState] = useState<QuestionnaireState>(INITIAL_QUESTIONNAIRE_STATE);
+  const [state, setState] = useState<QuestionnaireState>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("cardekho_questionnaire");
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          console.error("Failed to load local state:", e);
+        }
+      }
+    }
+    return INITIAL_QUESTIONNAIRE_STATE;
+  });
   const [isLoaded, setIsLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
 
-  // Sync state with local storage for ephemeral persistence
   useEffect(() => {
-    const saved = localStorage.getItem("cardekho_questionnaire");
-    if (saved) {
-      try {
-        setState(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to load local state:", e);
-      }
-    }
     setIsLoaded(true);
   }, []);
 
