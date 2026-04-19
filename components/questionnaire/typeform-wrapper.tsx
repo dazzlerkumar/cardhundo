@@ -27,11 +27,11 @@ export function TypeformWrapper({
   const [direction, setDirection] = useState(0); // 1 for down, -1 for up
 
   const handleNext = useCallback(() => {
-    if (canNext && currentStep < totalSteps - 1) {
+    if (canNext) {
       setDirection(1);
       onNext();
     }
-  }, [canNext, currentStep, totalSteps, onNext]);
+  }, [canNext, onNext]);
 
   const handleBack = useCallback(() => {
     if (currentStep > 0) {

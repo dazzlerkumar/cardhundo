@@ -16,8 +16,7 @@ export const cars = pgTable("cars", {
     ncapRating?: string;
     bootSpace?: string;
     colors?: string[];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    [key: string]: any;
+    [key: string]: unknown;
   }>(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
