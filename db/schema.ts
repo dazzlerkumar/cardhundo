@@ -24,17 +24,22 @@ export const cars = pgTable("cars", {
 });
 
 export const userProfiles = pgTable("user_profiles", {
-  id: text("id").primaryKey(), // Clerk ID
+  id: serial("id").primaryKey(),
   name: text("name"),
   email: text("email"),
+  phone: text("phone").unique(),
   preferences: jsonb("preferences").$type<{
     budgetRange?: [number, number];
-    preferredBrands?: string[];
     usage?: "city" | "highway" | "mixed";
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    bodyStyles?: ("SUV" | "Sedan" | "Hatchback" | "Crossover" | "MPV" | "Luxury")[];
+    fuelPreferences?: ("Petrol" | "Diesel" | "EV" | "Hybrid" | "CNG")[];
+    transmission?: ("Manual" | "Automatic")[];
+    preferredBrands?: string[];
+    seatingCapacity?: number[];
+    priorities?: ("safety" | "mileage" | "performance" | "comfort" | "tech")[];
+    currentStep?: number;
     [key: string]: any;
   }>(),
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   savedFilters: jsonb("saved_filters").$type<any[]>(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -42,14 +47,14 @@ export const userProfiles = pgTable("user_profiles", {
 
 export const shortlists = pgTable("shortlists", {
   id: serial("id").primaryKey(),
-  userId: text("user_id").references(() => userProfiles.id),
+  userId: integer("user__id").references(() => userProfiles.id),
   carId: integer("car_id").references(() => cars.id),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const searchLogs = pgTable("search_logs", {
   id: serial("id").primaryKey(),
-  userId: text("user_id").references(() => userProfiles.id),
+  userId: integer("user_id").references(() => userProfiles.id),
   query: text("query"),
   recommendations: jsonb("recommendations").$type<number[]>(), // Car IDs
   createdAt: timestamp("created_at").defaultNow(),
