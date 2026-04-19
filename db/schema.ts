@@ -1,7 +1,7 @@
-import { pgTable, serial, text, integer, bigint, jsonb, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, integer, bigint, jsonb, timestamp } from "drizzle-orm/pg-core";
 
 export const cars = pgTable("cars", {
-  id: serial("id").primaryKey(),
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   model: text("model").notNull(),
   brand: text("brand").notNull(),
   price: bigint("price", { mode: "number" }).notNull(), // INR
@@ -24,7 +24,7 @@ export const cars = pgTable("cars", {
 });
 
 export const userProfiles = pgTable("user_profiles", {
-  id: serial("id").primaryKey(),
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   name: text("name"),
   email: text("email"),
   phone: text("phone").unique(),
@@ -46,14 +46,14 @@ export const userProfiles = pgTable("user_profiles", {
 });
 
 export const shortlists = pgTable("shortlists", {
-  id: serial("id").primaryKey(),
-  userId: integer("user__id").references(() => userProfiles.id),
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: integer("user_id").references(() => userProfiles.id),
   carId: integer("car_id").references(() => cars.id),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const searchLogs = pgTable("search_logs", {
-  id: serial("id").primaryKey(),
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   userId: integer("user_id").references(() => userProfiles.id),
   query: text("query"),
   recommendations: jsonb("recommendations").$type<number[]>(), // Car IDs
